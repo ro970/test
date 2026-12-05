@@ -1,6 +1,11 @@
-step,description,amount,running_total
-1,Current report: sum of every raw row,81449.23,81449.23
-2,Remove rows with service date outside the period,-1944.53,79504.70
-3,Remove claims whose latest version is a void (original + void rows net out),458.49,79963.19
-4,Remove older versions superseded by a later version of the same line,-4984.77,74978.42
-5,Remove earlier-received lines of the claim with no later version of that line (finance rule keeps only the latest received_date per claim_id),-38200.54,36777.88
+scope_name,step,description,amount,running_total
+C-SNP,1,Current report: sum of every raw row,4804.05,4804.05
+C-SNP,2,Remove rows with service date outside the period,0.00,4804.05
+C-SNP,3,Remove claims whose latest version is a void (original + void rows net out),0.00,4804.05
+C-SNP,4,Remove older versions superseded by a later version of the same line,-905.20,3898.85
+C-SNP,5,Remove earlier-received lines with no later version of that line (rule: only the latest received_date per claim_id is kept),0.00,3898.85
+DSNP+MEDICAID,1,Current report: sum of every raw row,81449.23,81449.23
+DSNP+MEDICAID,2,Remove rows with service date outside the period,-1944.53,79504.70
+DSNP+MEDICAID,3,Remove claims whose latest version is a void (original + void rows net out),458.49,79963.19
+DSNP+MEDICAID,4,Remove older versions superseded by a later version of the same line,-4984.77,74978.42
+DSNP+MEDICAID,5,Remove earlier-received lines with no later version of that line (rule: only the latest received_date per claim_id is kept),-38200.54,36777.88

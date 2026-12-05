@@ -1,6 +1,6 @@
 check_id,severity,description,status,detail
-DQ01,ERROR,Pipeline paid total within tolerance of finance control total,PASS,pipeline 36777.88 vs control 36777.88 (0.0%)
-DQ02,ERROR,Bridge ends exactly at pipeline total,PASS,bridge end 36777.88
+DQ01,ERROR,Pipeline paid total within tolerance of finance control total,PASS,DSNP+MEDICAID: pipeline 36777.88 vs control 36777.88 (0.0%); C-SNP: pipeline 3898.85 vs control 3898.85 (0.0%)
+DQ02,ERROR,Bridge ends exactly at pipeline total,PASS,C-SNP bridge end 3898.85; DSNP+MEDICAID bridge end 36777.88
 DQ03,ERROR,LOB table paid = provider-group table paid (no leakage),PASS,LOB paid ties to enriched claims
 DQ04,ERROR,Every final claim row maps to a configured LOB (seed table),PASS,0 rows with unconfigured/missing LOB (0.00 USD)
 DQ05,WARN,Claim LOB disagrees with eligibility LOB on service date,PASS,0 rows
@@ -9,13 +9,21 @@ DQ07,WARN,"Final rows with missing or unmapped provider group (kept as UNMAPPED,
 DQ08,WARN,"line_no / service_date stable across versions of the same (claim_id, line_no)",FLAG,"1 (claim_id, line_no) pairs change service_date/cpt/member across versions"
 DQ09,WARN,"Void rows mirror the original line (same line, amount = -original)",PASS,0 void rows without an exact mirror
 DQ10,WARN,Claims with several rows tied on the latest received_date,FLAG,1 claims (all rows at the latest date are kept; see README)
-DQ11,WARN,Multi-line claims where finance rule drops earlier-received lines with no replacement,FLAG,"65 Q2 rows, 38200.54 USD excluded; line-level alternative total would be 74978.42"
+DQ11,WARN,Multi-line claims where finance rule drops earlier-received lines with no replacement,FLAG,"65 Q2 rows, 38200.54 USD excluded (DSNP+MEDICAID); line-level alternative total would be 74978.42"
 DQ12,WARN,Raw rows with service date outside the reporting period,FLAG,3 raw rows
 DQ13,WARN,"Duplicate or overlapping eligibility segments (same member, overlapping dates)",PASS,0 overlapping pairs
 DQ14,WARN,Member-months where a member holds two LOBs in the same month,PASS,0 member-months
 DQ15,INFO,Crosswalk: chained or one-to-many mappings,PASS,1 mappings; applied to 4 claim rows and 1 eligibility rows
 DQ16,WARN,Pharmacy-type lines in the claim extract (J-codes / NDC-like / non 5-char CPT),PASS,0 lines
 DQ17,INFO,Months inside the run-out window (flagged INCOMPLETE),PASS,0 LOB-months incomplete at snapshot 2026-12-03
-DQ18,INFO,Member-month convention sensitivity: end-of-month vs any-day,PASS,end-of-month 94 vs any-day 94 member-months
+DQ18,INFO,Member-month convention sensitivity: end-of-month vs any-day,PASS,"end-of-month 94 vs any-day 94 member-months (DSNP, MEDICAID)"
 DQ19,WARN,Final rows with non-positive paid amount,PASS,0 rows
 DQ20,INFO,Provider-group cells below minimum cell size,NOTE,19 of 19 group cells below min size (suppress_small_cells=0)
+DQ21,ERROR,C-SNP status codes are all defined in seeds/status_rules.csv (new vendor codes fail loudly),PASS,0 rows with unknown status: -
+DQ22,ERROR,C-SNP plan codes all map to a configured LOB (seeds/plan_map.csv),PASS,0 rows with unmapped plan: -
+DQ23,ERROR,C-SNP cov_month parses as YYYY-MM,PASS,0 unparseable cov_month rows
+DQ24,ERROR,claim_id never appears in both claim files,PASS,0 colliding claim_ids
+DQ25,WARN,C-SNP duplicate member-month rows in eligibility (collapsed to one),FLAG,1 duplicated member-months removed
+DQ26,WARN,"C-SNP paid lines whose member has no countable C-SNP member-month in the service month (kept, per finance)",FLAG,"1 lines, 220.00 USD"
+DQ27,WARN,Member holds more than one LOB in the same month (cross-LOB overlap; assumed none),PASS,0 member-months
+DQ28,INFO,"C-SNP member-months: retro-added (R) counted, terminated (T) not counted",NOTE,R counted: 5 rows; T excluded: 2 rows
