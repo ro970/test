@@ -1,0 +1,2 @@
+snapshot_date,period_start,period_end,control_total,tolerance_pct,runout_days,min_cell,suppress_small_cells
+2026-12-03,2026-04-01,2026-06-30,36777.88,0.5,90,11,0
